@@ -1,0 +1,39 @@
+#cloud-config
+autoinstall:
+  version: 1
+  locale: en_US
+  keyboard:
+    layout: us
+  ssh:
+    install-server: true
+    allow-pw: false
+    disable_root: true
+    ssh_quiet_keygen: true
+    allow_public_ssh_keys: true
+  packages:
+    - qemu-guest-agent
+    - sudo
+    - curl
+    - lsb-release
+    - ca-certificates
+    - python3
+    - python3-pip
+  storage:
+    layout:
+      name: direct
+    swap:
+      size: 0
+  user-data:
+    package_upgrade: false
+    timezone: Europe/Prague
+    users:
+      - name: c4pt41nr3x
+        # passwd: "$6$rounds=4096$repeatrepeat$repeatrepeatrepeatrepeatrepeatrepeatrepeatrepeatrepeatrepeat"
+        passwd: "$y$j9T$c1AOBZGbbg9jpqOp5p3yN0$64h458uW.18TqeWW4t0R96VQqWT44OhkTzBVUp9gae4"
+        groups: [adm, sudo]
+        lock-passwd: false
+        sudo: ALL=(ALL) NOPASSWD:ALL
+        shell: /bin/bash
+        ssh_authorized_keys:
+            - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFPIRzqRctBrxxAFTVOz3Uh4jR3S83ge5npaU84gVf6P misterdam@misterdamserver
+            - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKGg/6hdpmaGMoZPSxq9SYoxluT6QshgP6onuadQqQs1 agent
